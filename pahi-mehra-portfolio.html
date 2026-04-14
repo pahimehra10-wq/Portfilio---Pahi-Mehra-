@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pahi Mehra — Enterprise AI & Technology Reporter. Covering AI adoption, digital transformation, and use-case journalism across India's largest organisations.">
+<title>Pahi Mehra — Enterprise AI &amp; Technology Reporter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0c0a;
+    --paper: #f5f0e8;
+    --amber: #e8a020;
+    --amber-dim: #c4861a;
+    --mid: #6b6560;
+    --border: rgba(232,160,32,0.25);
+    --glow: rgba(232,160,32,0.10);
+    --soft: #a09890;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--ink); color: var(--paper); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; cursor: none; }
+
+  .cursor { width: 10px; height: 10px; background: var(--amber); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; mix-blend-mode: screen; }
+  .cursor-ring { width: 36px; height: 36px; border: 1px solid var(--amber); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transition: transform 0.22s ease, opacity 0.2s; opacity: 0.5; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 4rem; border-bottom: 1px solid transparent; transition: all 0.4s ease; }
+  nav.scrolled { background: rgba(13,12,10,0.95); backdrop-filter: blur(14px); border-color: var(--border); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.4rem; letter-spacing: -0.02em; color: var(--paper); text-decoration: none; }
+  .nav-logo span { color: var(--amber); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.25s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 1px; background: var(--paper); transition: all 0.3s; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 4rem 4rem; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 60% 50%, rgba(232,160,32,0.07) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 85% 20%, rgba(192,57,43,0.05) 0%, transparent 60%); }
+  .hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 4rem; width: 1px; background: linear-gradient(to bottom, transparent, var(--border) 20%, var(--border) 80%, transparent); }
+  .hero-inner { position: relative; max-width: 1100px; }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; opacity: 0; animation: fadeUp 0.8s 0.2s ease forwards; }
+  .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--amber); }
+  .hero-name { font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(4rem, 10vw, 9rem); line-height: 0.9; letter-spacing: -0.03em; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.9s 0.4s ease forwards; }
+  .hero-name em { font-style: italic; color: var(--amber); display: block; }
+  .hero-tagline { font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 300; color: var(--soft); max-width: 620px; line-height: 1.8; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.9s 0.6s ease forwards; }
+  .hero-tagline strong { color: var(--paper); font-weight: 400; }
+  .hero-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; opacity: 0; animation: fadeUp 0.9s 0.7s ease forwards; }
+  .hero-badge { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); border: 1px solid var(--border); padding: 0.4rem 0.9rem; }
+  .hero-badge strong { color: var(--amber); font-weight: 500; }
+  .hero-cta { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.9s 0.85s ease forwards; }
+  .btn-primary { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink); background: var(--amber); padding: 0.9rem 2.2rem; text-decoration: none; transition: transform 0.25s ease; }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-secondary { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--paper); border: 1px solid var(--border); padding: 0.9rem 2.2rem; text-decoration: none; transition: border-color 0.25s, color 0.25s; display: inline-block; }
+  .btn-secondary:hover { border-color: var(--amber); color: var(--amber); }
+  .hero-scroll { position: absolute; bottom: 3rem; right: 4rem; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; opacity: 0; animation: fadeIn 1s 1.2s ease forwards; }
+  .hero-scroll span { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); writing-mode: vertical-rl; }
+  .scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--amber), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+
+  section { padding: 7rem 4rem; position: relative; }
+  .section-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 4rem; }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em; color: var(--amber); opacity: 0.6; }
+  .section-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -0.02em; }
+  .section-title em { font-style: italic; color: var(--amber); }
+  .section-rule { flex: 1; height: 1px; background: linear-gradient(to right, var(--border), transparent); }
+
+  /* HOW I REPORT */
+  .approach { background: #100f0d; }
+  .approach-intro { font-size: 1.12rem; color: var(--soft); line-height: 1.9; max-width: 740px; margin-bottom: 4rem; }
+  .approach-intro strong { color: var(--paper); font-weight: 400; }
+  .approach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px; }
+  .approach-card { background: #141210; padding: 2.4rem; border: 1px solid var(--border); position: relative; overflow: hidden; transition: background 0.3s, border-color 0.3s; }
+  .approach-card:hover { background: var(--glow); border-color: var(--amber); }
+  .approach-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+  .approach-card:hover::before { transform: scaleX(1); }
+  .approach-icon { font-size: 1.5rem; margin-bottom: 1rem; display: block; }
+  .approach-heading { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.2; }
+  .approach-body { font-size: 0.88rem; color: var(--soft); line-height: 1.85; }
+  .approach-body strong { color: var(--paper); font-weight: 400; }
+
+  /* ABOUT */
+  .about { background: var(--ink); }
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6rem; align-items: start; }
+  .about-text p { font-size: 1.05rem; line-height: 1.9; color: var(--soft); margin-bottom: 1.5rem; }
+  .about-text p strong { color: var(--paper); font-weight: 400; }
+  .about-highlights { display: flex; flex-direction: column; gap: 1.5rem; padding-top: 0.5rem; }
+  .highlight-card { border: 1px solid var(--border); padding: 1.8rem; position: relative; transition: border-color 0.3s, background 0.3s; }
+  .highlight-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--amber); }
+  .highlight-card:hover { border-color: var(--amber); background: var(--glow); }
+  .highlight-num { font-family: 'DM Mono', monospace; font-size: 2.5rem; font-weight: 500; color: var(--amber); line-height: 1; margin-bottom: 0.4rem; }
+  .highlight-label { font-size: 0.82rem; color: var(--mid); letter-spacing: 0.05em; line-height: 1.5; }
+
+  /* SKILLS */
+  .skills { background: #100f0d; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .skill-card { border: 1px solid var(--border); padding: 2rem; transition: all 0.3s ease; position: relative; overflow: hidden; }
+  .skill-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+  .skill-card:hover { border-color: var(--amber); transform: translateY(-4px); }
+  .skill-card:hover::after { transform: scaleX(1); }
+  .skill-icon { width: 40px; height: 40px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.1rem; }
+  .skill-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .skill-desc { font-size: 0.83rem; color: var(--mid); line-height: 1.7; }
+  .skill-bar { margin-top: 1.2rem; height: 2px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; background: linear-gradient(to right, var(--amber), var(--amber-dim)); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+
+  /* EXPERIENCE */
+  .experience { background: var(--ink); }
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 140px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--amber), transparent); }
+  .timeline-item { display: grid; grid-template-columns: 140px 1fr; gap: 3rem; margin-bottom: 4rem; position: relative; }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-date { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; color: var(--amber); text-align: right; padding-top: 0.4rem; line-height: 1.6; }
+  .timeline-dot { position: absolute; left: 140px; width: 10px; height: 10px; background: var(--amber); border-radius: 50%; transform: translateX(-50%); top: 0.5rem; box-shadow: 0 0 16px rgba(232,160,32,0.5); }
+  .timeline-content { padding-left: 2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .timeline-item:last-child .timeline-content { border-bottom: none; }
+  .timeline-company { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.5rem; }
+  .timeline-role { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.2; }
+  .tl-tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.57rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); background: var(--amber); padding: 0.22rem 0.55rem; margin-left: 0.5rem; vertical-align: middle; position: relative; top: -2px; }
+  .timeline-desc { font-size: 0.9rem; color: var(--soft); line-height: 1.85; }
+  .timeline-desc ul { list-style: none; padding: 0; }
+  .timeline-desc ul li { position: relative; padding-left: 1.2rem; margin-bottom: 0.55rem; }
+  .timeline-desc ul li::before { content: '\2014'; position: absolute; left: 0; color: var(--amber); font-size: 0.7rem; }
+
+  /* ARTICLES */
+  .articles { background: #100f0d; }
+  .work-category-label { margin-bottom: 1.8rem; margin-top: 3rem; }
+  .work-category-label:first-of-type { margin-top: 0; }
+  .work-category-label .cat-title { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); opacity: 0.8; }
+  .articles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 1rem; }
+  .article-card { border: 1px solid var(--border); overflow: hidden; transition: all 0.3s ease; text-decoration: none; color: inherit; display: block; }
+  .article-card:hover { border-color: var(--amber); transform: translateY(-5px); }
+  .article-card-img { height: 140px; display: flex; align-items: flex-end; justify-content: flex-start; padding: 1.2rem 1.5rem; position: relative; overflow: hidden; }
+  .article-card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,12,10,0.9) 0%, transparent 60%); }
+  .card-label { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); position: relative; z-index: 1; }
+  .article-card-body { padding: 1.4rem 1.6rem 0.6rem; }
+  .article-tag { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.6rem; }
+  .article-title { font-family: 'Playfair Display', serif; font-size: 1.08rem; font-weight: 700; line-height: 1.35; margin-bottom: 0.7rem; transition: color 0.25s; }
+  .article-card:hover .article-title { color: var(--amber); }
+  .article-excerpt { font-size: 0.81rem; color: var(--mid); line-height: 1.75; }
+  .article-footer { padding: 0.8rem 1.6rem 1.3rem; display: flex; align-items: center; justify-content: space-between; }
+  .article-date { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--mid); }
+  .article-arrow { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--amber); letter-spacing: 0.1em; transition: transform 0.25s; }
+  .article-card:hover .article-arrow { transform: translateX(4px); }
+  .view-all-wrap { text-align: center; margin-top: 3.5rem; }
+
+  /* CONTACT */
+  .contact { background: var(--ink); border-top: 1px solid var(--border); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-pitch { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; }
+  .contact-pitch em { font-style: italic; color: var(--amber); }
+  .contact-sub { font-size: 0.95rem; color: var(--soft); line-height: 1.8; max-width: 420px; }
+  .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-item { display: flex; gap: 1.2rem; align-items: flex-start; padding: 1.3rem; border: 1px solid var(--border); transition: all 0.3s; }
+  .contact-item:hover { border-color: var(--amber); background: var(--glow); }
+  .contact-item-icon { width: 36px; height: 36px; flex-shrink: 0; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+  .contact-item-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.3rem; }
+  .contact-item-value { font-size: 0.92rem; color: var(--paper); }
+  .contact-item-value a { color: inherit; text-decoration: none; transition: color 0.25s; }
+  .contact-item-value a:hover { color: var(--amber); }
+
+  footer { padding: 2rem 4rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.1rem; color: var(--paper); }
+  .footer-logo span { color: var(--amber); }
+  .footer-copy { font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.1em; color: var(--mid); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scrollPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; flex-direction: column; gap: 1.5rem; position: fixed; inset: 0; background: rgba(13,12,10,0.98); align-items: center; justify-content: center; z-index: 99; }
+    .nav-links.open { display: flex; }
+    .nav-links a { font-size: 1rem; }
+    .hamburger { display: flex; z-index: 200; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .hero::before { display: none; }
+    .hero-scroll { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .timeline::before { left: 0; }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .timeline-date { text-align: left; }
+    .timeline-dot { display: none; }
+    .timeline-content { padding-left: 0; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 0.8rem; text-align: center; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">P<span>.</span>M</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#approach">How I Report</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Stories</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Enterprise AI &middot; Digital Transformation &middot; Technology Journalism</p>
+    <h1 class="hero-name">Pahi<em>Mehra</em></h1>
+    <p class="hero-tagline">
+      I report on <strong>how India&rsquo;s enterprises actually adopt AI</strong> &mdash; not the announcements, but the use cases, the bottlenecks, the infrastructure that makes it possible, and the decisions that determine whether it scales or stalls.
+    </p>
+    <div class="hero-meta">
+      <span class="hero-badge"><strong>7+</strong>&nbsp;yrs Tech Journalism</span>
+      <span class="hero-badge">TechCircle &middot; HT Media</span>
+      <span class="hero-badge">Beat: <strong>Enterprise AI &amp; Digital Transformation</strong></span>
+      <span class="hero-badge">C-Suite Interviewer</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">Read My Stories</a>
+      <a href="#approach" class="btn-secondary">How I Report</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- HOW I REPORT -->
+<section class="approach" id="approach">
+  <div class="section-header reveal">
+    <span class="section-num">00</span>
+    <h2 class="section-title">How I <em>Report</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <p class="approach-intro reveal">
+    Enterprise AI is one of the most consequential and most misreported beats in technology journalism. The gap between what companies announce and what they actually deploy is wide &mdash; and that gap is where I spend my time. I am drawn to this beat because <strong>the decisions organisations make about AI today will shape how India competes for the next decade</strong>. Getting those stories right matters.
+  </p>
+
+  <div class="approach-grid">
+
+    <div class="approach-card reveal reveal-delay-1">
+      <span class="approach-icon">&#128269;</span>
+      <div class="approach-heading">Use Cases Over Press Releases</div>
+      <div class="approach-body">I start with the question: <strong>what is actually changing inside the organisation?</strong> Whether it&rsquo;s Ecozen managing engineering complexity with Autodesk Fusion as it scaled, or Coforge moving enterprises from AI pilots to governed production with Quasar, my stories follow the operational reality &mdash; the workflow, the data, the people, the outcome. Not the launch announcement.</div>
+    </div>
+
+    <div class="approach-card reveal reveal-delay-2">
+      <span class="approach-icon">&#128202;</span>
+      <div class="approach-heading">Data and Filings as Primary Sources</div>
+      <div class="approach-body">Annual reports, regulatory filings, and company data are underused in tech journalism. I use them the way a financial journalist uses earnings calls &mdash; as primary sources that reveal what a company is actually investing in versus what it says publicly. <strong>My benchmark analyses on Cipla&rsquo;s digital overhaul and TCS&rsquo;s AI infrastructure bet are built from this discipline.</strong></div>
+    </div>
+
+    <div class="approach-card reveal reveal-delay-3">
+      <span class="approach-icon">&#127897;</span>
+      <div class="approach-heading">CXO Conversations That Go Beneath the Surface</div>
+      <div class="approach-body">I have spent seven years building relationships with CIOs, CTOs, and technology leaders across Indian and global enterprises. <strong>I prepare deeply, ask differently, and push past the talking points</strong> &mdash; whether the conversation is with a Deloitte India partner on CIO leadership pipelines or a Maverick Systems CTO on why banks&rsquo; data strategies will determine their AI readiness.</div>
+    </div>
+
+    <div class="approach-card reveal reveal-delay-1">
+      <span class="approach-icon">&#9889;</span>
+      <div class="approach-heading">Why Enterprise AI Interests Me</div>
+      <div class="approach-body">Most AI coverage is about the model. Enterprise AI is about the organisation &mdash; the <strong>messy, fascinating process of fitting a fast-moving technology into a slow-moving institution</strong>. The trust problem that emerges as GenAI scales. The power infrastructure that becomes a constraint before the algorithm does. The warehouse robot that fills a gap no hiring strategy could. These are the stories I find genuinely compelling to report.</div>
+    </div>
+
+    <div class="approach-card reveal reveal-delay-2">
+      <span class="approach-icon">&#127760;</span>
+      <div class="approach-heading">Infrastructure as a Story, Not a Sidebar</div>
+      <div class="approach-body">Data centres, cooling, power, and compute are not background context for AI stories &mdash; <strong>they are the story</strong>. India&rsquo;s AI ambitions are infrastructure-constrained. I covered India&rsquo;s data centre boom as a power story precisely because the thermal and energy crisis is where enterprise AI runs into its most immediate wall. I treat infrastructure as narrative, not technical footnote.</div>
+    </div>
+
+    <div class="approach-card reveal reveal-delay-3">
+      <span class="approach-icon">&#129309;</span>
+      <div class="approach-heading">Connecting Sectors Across the Beat</div>
+      <div class="approach-body">Enterprise AI is not a single vertical. I cover its expression across <strong>BFSI, pharma, manufacturing, logistics, IT services, and infrastructure</strong> &mdash; finding the patterns that cut across sectors (why the trust problem and the data strategy problem appear everywhere) and the specifics that make each sector&rsquo;s adoption story distinct.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">The <em>Reporter</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I&rsquo;m a technology reporter whose work sits at the intersection of <strong>enterprise AI, digital transformation, and business strategy</strong>. Over seven years, I&rsquo;ve developed a combination that is harder to find than it sounds: the ability to understand technical depth and translate it into clear, audience-relevant narratives that decision-makers actually read and act on.</p>
+      <p>At <strong>TechCircle (Hindustan Times)</strong>, my primary beat is enterprise AI adoption across India&rsquo;s largest organisations &mdash; from IT services giants like TCS and Infosys to mid-market manufacturers deploying AI for the first time. My work spans original use-case reporting, benchmark-style analysis from company filings and industry data, and exclusive CXO interviews that go beyond the standard Q&amp;A.</p>
+      <p>Before TechCircle, I built my editorial foundations at <strong>Times Internet&rsquo;s TechGig</strong> and <strong>MyMobile</strong> &mdash; where I conducted high-profile interviews with global leaders including Jeff Bezos, David Filo, and industry CEOs, while developing expertise in audience analytics, content strategy, multi-format production, and stakeholder relationship management.</p>
+      <p>What draws me to this beat is the genuine complexity of the problem: AI adoption at enterprise scale is never just a technology question. It&rsquo;s a question of data readiness, organisational trust, infrastructure capacity, and leadership decision-making. <strong>Each use case is a small window into how an industry is actually changing.</strong></p>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-card reveal reveal-delay-1">
+        <div class="highlight-num">7+</div>
+        <div class="highlight-label">Years in Technology Journalism</div>
+      </div>
+      <div class="highlight-card reveal reveal-delay-2">
+        <div class="highlight-num">3</div>
+        <div class="highlight-label">Major National Publications</div>
+      </div>
+      <div class="highlight-card reveal reveal-delay-3">
+        <div class="highlight-num">C-Suite</div>
+        <div class="highlight-label">Interview Network Across Enterprise India &amp; Global Tech</div>
+      </div>
+      <div class="highlight-card reveal reveal-delay-4">
+        <div class="highlight-num">&#9679;</div>
+        <div class="highlight-label">Sectors Covered: BFSI &middot; Pharma &middot; Manufacturing &middot; Logistics &middot; IT Services &middot; Infrastructure</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Editorial <em>Skills</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="skills-grid">
+
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-icon">&#129302;</div>
+      <div class="skill-name">Enterprise AI Use-Case Reporting</div>
+      <div class="skill-desc">Deep-dive use-case journalism on AI deployments at enterprise scale — agentic platforms, GenAI governance, AI infrastructure risk, and automation adoption, built from first principles rather than press releases.</div>
+      <div class="skill-bar"><div class="skill-fill" data-w="0.95"></div></div>
+    </div>
+
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-icon">&#9998;</div>
+      <div class="skill-name">Technical Narrative Writing</div>
+      <div class="skill-desc">Translating complex AI implementations, cloud architectures, and data strategies into clear, executive-readable prose that drives engagement and genuine industry conversation — not just traffic.</div>
+      <div class="skill-bar"><div class="skill-fill" data-w="0.96"></div></div>
+    </div>
+
+    <div class="skill-card reveal reveal-delay-3">
+      <div class="skill-icon">&#127897;</div>
+      <div class="skill-name">CXO Interview & Speaker Management</div>
+      <div class="skill-desc">End-to-end management of senior executive editorial interactions — sourcing, briefing, conducting, and publishing conversations with CIOs, CTOs, and AI leaders across enterprise India and global technology companies.</div>
+      <div class="skill-bar"><div class="skill-fill" data-w="0.93"></div></div>
+    </div>
+
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-icon">&#128202;</div>
+      <div class="skill-name">Benchmark & Data-Driven Reporting</div>
+      <div class="skill-desc">Building editorial narratives from primary research, company filings, analyst reports, and industry survey data — producing evidence-backed benchmark analyses and industry studies rather than opinion pieces.</div>
+      <div class="skill-bar"><div class="skill-fill" data-w="0.88"></div></div>
+    </div>
+
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-icon">&#127760;</div>
+      <div class="skill-name">Multi-Sector Beat Ownership</div>
+      <div class="skill-desc">Deep domain ownership across enterprise software, IT services, cloud, cybersecurity, fintech, pharma-tech, manufacturing, logistics, and the broader digital transformation agenda across Indian industry.</div>
+      <div class="skill-bar"><div class="skill-fill" data-w="0.91"></div></div>
+    </div>
+
+    <div class="skill-card reveal reveal-delay-3">
+      <div class="skill-icon">&#128269;</div>
+      <div class="skill-name">SEO & Audience Strategy</div>
+      <div class="skill-desc">Keyword architecture, headline craft, and content distribution strategy that produces editorial content reaching decision-maker audiences — balancing search visibility with genuine editorial quality.</div>
+      <div class="skill-bar"><div class="skill-fill" data-w="0.87"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Work <em>History</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Jan 2023<br>Present</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-company">TechCircle &middot; Hindustan Times</div>
+        <div class="timeline-role">Tech Reporter <span class="tl-tag">Current</span></div>
+        <div class="timeline-desc"><ul>
+          <li>Primary beat: <strong>enterprise AI adoption in India</strong> &mdash; covering AI deployments, data infrastructure, cybersecurity risk, automation use cases, and IT services across large enterprises and mid-market organisations</li>
+          <li>Produce original use-case stories on enterprise AI implementations — from agentic platforms and warehouse automation to AI data centre infrastructure and GenAI governance risk</li>
+          <li>Conduct exclusive CXO interviews with CEOs, CIOs, and CTOs of Indian and global technology companies; manage the full cycle from sourcing and briefing through to publication</li>
+          <li>Lead data-driven benchmark analyses using company filings, annual reports, and industry data &mdash; bringing research-report discipline to editorial features</li>
+          <li>Write, edit, and publish across digital formats with full SEO and content strategy compliance</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-date">Oct 2021<br>Dec 2022</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-company">Times Internet &middot; TechGig</div>
+        <div class="timeline-role">Technical News Writer</div>
+        <div class="timeline-desc"><ul>
+          <li>Collaborated on editorial content for Times Internet&rsquo;s enterprise and B2B audiences — working with sales, marketing, and brand teams on content formats and deliverables</li>
+          <li>Monitored content performance across page views, traffic sources, and user acquisition to inform editorial calendar decisions</li>
+          <li>Maintained high-volume publishing schedule while ensuring accuracy and credibility across a broad technology beat</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-2">
+      <div class="timeline-date">May 2019<br>May 2021</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-company">MyMobile</div>
+        <div class="timeline-role">News Correspondent</div>
+        <div class="timeline-desc"><ul>
+          <li>Organised and conducted <strong>high-profile interviews</strong> with global industry leaders including Jeff Bezos (Amazon CEO), David Filo (Yahoo Co-Founder), and Eddi Udagawa (Canon India) &mdash; building CXO interview skills at the highest level</li>
+          <li>Reported technology news across print and digital platforms covering market trends, enterprise and consumer technology</li>
+          <li>Reviewed and edited content for grammar, style, and editorial standards; mentored junior writers on story structure and sourcing</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-3">
+      <div class="timeline-date">Jun 2018<br>May 2019</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-company">Digitopper</div>
+        <div class="timeline-role">Content Writer</div>
+        <div class="timeline-desc"><ul>
+          <li>Created editorial content for newly launched app &ldquo;Pata Hai&rdquo; and news coverage for SUNO NETA platform</li>
+          <li>Advised on app and web design best practices, with emphasis on SEO and user experience architecture</li>
+        </ul></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PUBLISHED WORK -->
+<section class="articles" id="work">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Published <em>Stories</em></h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <!-- ENTERPRISE AI FEATURES -->
+  <div class="work-category-label reveal">
+    <span class="cat-title">&mdash; Enterprise AI &amp; Digital Transformation</span>
+  </div>
+  <div class="articles-grid">
+
+    <a href="https://www.techcircle.in/2026/03/30/gen-ai-is-scaling-trusting-it-is-the-next-problem-enterprises-have-to-solve" target="_blank" rel="noopener" class="article-card reveal reveal-delay-1">
+      <div class="article-card-img" style="background:linear-gradient(135deg,#12100e,#201a10);">
+        <span class="card-label">GenAI Governance &middot; Enterprise Trust</span>
+      </div>
+      <div class="article-card-body">
+        <div class="article-tag">Feature &middot; Mar 2026</div>
+        <div class="article-title">GenAI Is Scaling. Trusting It Is the Next Problem Enterprises Have to Solve</div>
+        <div class="article-excerpt">As GenAI deployments move from pilots to production, the trust deficit &mdash; in outputs, in data handling, in decision trails &mdash; becomes the real enterprise bottleneck. A look at how India&rsquo;s organisations are approaching the governance gap.</div>
+      </div>
+      <div class="article-footer"><span class="article-date">TechCircle &middot; HT</span><span class="article-arrow">Read &rarr;</span></div>
+    </a>
+
+    <a href="https://www.techcircle.in/2026/03/12/addverb-targets-warehouse-automation-gap-with-wheeled-humanoid-elixis-w" target="_blank" rel="noopener" class="article-card reveal reveal-delay-2">
+      <div class="article-card-img" style="background:linear-gradient(135deg,#0e1214,#131e1a);">
+        <span class="card-label">Warehouse Automation &middot; Robotics</span>
+      </div>
+      <div class="article-card-body">
+        <div class="article-tag">Feature &middot; Mar 2026</div>
+        <div class="article-title">Addverb Targets Warehouse Automation Gap with Wheeled Humanoid Elixis W</div>
+        <div class="article-excerpt">India&rsquo;s logistics and warehousing sector is facing a labour-flexibility problem that traditional automation cannot solve. Addverb&rsquo;s wheeled humanoid robot Elixis W targets the gap &mdash; examining the use case, the economics, and the readiness of Indian warehouse infrastructure.</div>
+      </div>
+      <div class="article-footer"><span class="article-date">TechCircle &middot; HT</span><span class="article-arrow">Read &rarr;</span></div>
+    </a>
+
+    <a href="https://www.techcircle.in/2026/03/31/how-autodesk-fusion-helped-ecozen-manage-engineering-complexity-as-it-scaled" target="_blank" rel="noopener" class="article-card reveal reveal-delay-3">
+      <div class="article-card-img" style="background:linear-gradient(135deg,#0e1410,#14201a);">
+        <span class="card-label">PLM &middot; Engineering Software &middot; Scale-Up</span>
+      </div>
+      <div class="article-card-body">
+        <div class="article-tag">Use-Case Story &middot; Mar 2026</div>
+        <div class="article-title">How Autodesk Fusion Helped Ecozen Manage Engineering Complexity as It Scaled</div>
+        <div class="article-excerpt">As clean-energy hardware startup Ecozen scaled up, its engineering complexity outgrew its tools. A use-case examination of how Autodesk Fusion helped the company consolidate its product lifecycle, reduce design iteration time, and build a systems architecture that could grow with it.</div>
+      </div>
+      <div class="article-footer"><span class="article-date">TechCircle &middot; HT</span><span class="article-arrow">Read &rarr;</span></div>
+    </a>
+
+  </div>
+
+  <!-- INFRASTRUCTURE & DATA -->
+  <div class="work-category-label reveal" style="margin-top: 3.5rem;">
+    <span class="cat-title">&mdash; Infrastructure, Data &amp; BFSI</span>
+  </div>
+  <div class="articles-grid">
+
+    <a href="https://www.techcircle.in/2026/03/20/when-the-lights-must-stay-on-india-s-data-centre-boom-becomes-a-power-story/" target="_blank" rel="noopener" class="article-card reveal reveal-delay-1">
+      <div class="article-card-img" style="background:linear-gradient(135deg,#100e0a,#1e1610);">
+        <span class="card-label">Data Centre &middot; Power &middot; AI Infrastructure</span>
+      </div>
+      <div class="article-card-body">
+        <div class="article-tag">Analysis &middot; Mar 2026</div>
+        <div class="article-title">When the Lights Must Stay On: India&rsquo;s Data Centre Boom Becomes a Power Story</div>
+        <div class="article-excerpt">India&rsquo;s data centre capacity crossed 1,500 MW &mdash; and the bottleneck is no longer land or capital. It&rsquo;s power. A deep look at how India&rsquo;s AI infrastructure ambitions are running into an energy constraint that no software strategy can solve, and what it means for enterprise compute at scale.</div>
+      </div>
+      <div class="article-footer"><span class="article-date">TechCircle &middot; HT</span><span class="article-arrow">Read &rarr;</span></div>
+    </a>
+
+    <a href="https://www.techcircle.in/2026/03/10/banks-must-get-their-data-strategy-right-for-ai-maverick-systems-cto" target="_blank" rel="noopener" class="article-card reveal reveal-delay-2">
+      <div class="article-card-img" style="background:linear-gradient(135deg,#0e1018,#131520);">
+        <span class="card-label">BFSI &middot; AI Readiness &middot; CTO Interview</span>
+      </div>
+      <div class="article-card-body">
+        <div class="article-tag">CXO Interview &middot; Mar 2026</div>
+        <div class="article-title">Banks Must Get Their Data Strategy Right for AI — Maverick Systems CTO</div>
+        <div class="article-excerpt">The CTO of Maverick Systems on why Indian banks&rsquo; AI ambitions will succeed or fail on the strength of their data architecture &mdash; and why most BFSI organisations are investing in models before they&rsquo;ve solved the data problem that makes those models useful.</div>
+      </div>
+      <div class="article-footer"><span class="article-date">TechCircle &middot; HT</span><span class="article-arrow">Read &rarr;</span></div>
+    </a>
+
+    <a href="https://www.techcircle.in/author/pahi-mehra" target="_blank" rel="noopener" class="article-card reveal reveal-delay-3">
+      <div class="article-card-img" style="background:linear-gradient(135deg,#100e12,#1a1318);">
+        <span class="card-label">Cipla &middot; Pharma Enterprise Tech &middot; Benchmark</span>
+      </div>
+      <div class="article-card-body">
+        <div class="article-tag">Benchmark Analysis &middot; FY25</div>
+        <div class="article-title">Inside Cipla&rsquo;s Digital Overhaul: AI, Automation, and FY25 Technology ROI</div>
+        <div class="article-excerpt">Data-led breakdown of Cipla&rsquo;s enterprise technology investments &mdash; analysing automation outcomes, AI adoption evidence, and digital transformation ROI drawn directly from FY2025 company filings rather than communications.</div>
+      </div>
+      <div class="article-footer"><span class="article-date">TechCircle &middot; HT</span><span class="article-arrow">Read &rarr;</span></div>
+    </a>
+
+  </div>
+
+  <div class="view-all-wrap reveal">
+    <a href="https://www.techcircle.in/author/pahi-mehra" target="_blank" rel="noopener" class="btn-secondary">View Full Portfolio on TechCircle &rarr;</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Get In <em>Touch</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="contact-pitch">Seven years covering <em>how enterprises actually use technology.</em></p>
+      <p class="contact-sub">I&rsquo;m always open to conversations about enterprise AI, technology journalism, editorial collaborations, or speaking to the stories and decisions shaping India&rsquo;s digital transformation. Feel free to reach out.</p>
+    </div>
+    <div class="contact-items">
+      <div class="contact-item reveal reveal-delay-1">
+        <div class="contact-item-icon">&#9993;</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value"><a href="mailto:pahimehra10@gmail.com">pahimehra10@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item reveal reveal-delay-2">
+        <div class="contact-item-icon">&#128222;</div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-value"><a href="tel:+919953663331">+91&nbsp;99536&nbsp;63331</a></div>
+        </div>
+      </div>
+      <div class="contact-item reveal reveal-delay-3">
+        <div class="contact-item-icon" style="font-family:'DM Mono',monospace;font-size:0.73rem;">in</div>
+        <div>
+          <div class="contact-item-label">LinkedIn</div>
+          <div class="contact-item-value"><a href="https://www.linkedin.com/in/pahi-mehra-450147157" target="_blank" rel="noopener">pahi-mehra-450147157</a></div>
+        </div>
+      </div>
+      <div class="contact-item reveal reveal-delay-4">
+        <div class="contact-item-icon">&#128221;</div>
+        <div>
+          <div class="contact-item-label">Published Portfolio</div>
+          <div class="contact-item-value"><a href="https://www.techcircle.in/author/pahi-mehra" target="_blank" rel="noopener">techcircle.in/author/pahi-mehra</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Pahi<span>.</span>Mehra</div>
+  <div class="footer-copy">&copy; 2026 &middot; Enterprise AI &amp; Technology Reporter &middot; New Delhi</div>
+</footer>
+
+<script>
+(function() {
+  var cursor = document.getElementById('cursor');
+  var ring = document.getElementById('cursorRing');
+  var mx=0, my=0, rx=0, ry=0;
+  document.addEventListener('mousemove', function(e){ mx=e.clientX; my=e.clientY; cursor.style.transform='translate('+(mx-5)+'px,'+(my-5)+'px)'; });
+  (function tick(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.transform='translate('+(rx-18)+'px,'+(ry-18)+'px)'; requestAnimationFrame(tick); })();
+  document.querySelectorAll('a,button').forEach(function(el){ el.addEventListener('mouseenter',function(){ ring.style.opacity='0'; }); el.addEventListener('mouseleave',function(){ ring.style.opacity='0.5'; }); });
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){ nav.classList.toggle('scrolled',window.scrollY>60); });
+  var ham=document.getElementById('hamburger'), links=document.getElementById('navLinks');
+  ham.addEventListener('click',function(){ links.classList.toggle('open'); });
+  links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ links.classList.remove('open'); }); });
+  var io=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } }); },{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  var sio=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ var w=parseFloat(e.target.getAttribute('data-w')||'0.8'); e.target.style.transform='scaleX('+w+')'; sio.unobserve(e.target); } }); },{threshold:0.4});
+  document.querySelectorAll('.skill-fill').forEach(function(f){ sio.observe(f); });
+})();
+</script>
+</body>
+</html>
